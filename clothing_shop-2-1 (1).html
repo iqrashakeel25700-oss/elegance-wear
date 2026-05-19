@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Elegance Wear – Premium Fashion Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+<style>
+:root{
+  --black:#0a0a0a;
+  --deep:#1a1614;
+  --gold:#b8935a;
+  --gold-lt:#d4aa73;
+  --cream:#faf6f0;
+  --warm:#f2ebe0;
+  --muted:#8c8278;
+  --border:#e4ddd3;
+  --white:#ffffff;
+  --green:#25d366;
+  --font-h:'Playfair Display',Georgia,serif;
+  --font-b:'Jost',sans-serif;
+  --nav:72px;
+  --r:10px;
+  --tr:0.3s cubic-bezier(.25,.8,.25,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-b);background:var(--cream);color:var(--black);overflow-x:hidden;line-height:1.7}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:var(--font-b)}
+img{max-width:100%;display:block;object-fit:cover;width:100%;height:100%}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ── NAVBAR ── */
+.navbar{
+  position:fixed;top:0;left:0;right:0;height:var(--nav);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;z-index:1000;transition:background .4s,box-shadow .4s;
+}
+.navbar.scrolled{
+  background:rgba(250,246,240,.96);
+  backdrop-filter:blur(12px);
+  box-shadow:0 1px 0 var(--border);
+}
+.logo{font-family:var(--font-h);font-size:1.6rem;font-weight:600;letter-spacing:.02em}
+.logo span{color:var(--gold);font-style:italic}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-link{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;position:relative;padding-bottom:3px}
+.nav-link::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:var(--gold);transition:width .3s}
+.nav-link:hover::after{width:100%}
+.nav-wa{
+  display:flex;align-items:center;gap:.4rem;
+  background:var(--green);color:#fff;
+  padding:.45rem 1.1rem;border-radius:50px;
+  font-size:.75rem;font-weight:600;letter-spacing:.06em;
+  transition:transform .3s,box-shadow .3s;
+}
+.nav-wa:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,211,102,.35)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:6px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--black);border-radius:2px;transition:var(--tr)}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;padding-top:var(--nav);
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  background:linear-gradient(135deg,var(--cream) 60%,#ede5d8 100%);
+  position:relative;overflow:hidden;
+}
+.hero-deco{
+  position:absolute;top:-80px;right:-80px;
+  width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle,rgba(184,147,90,.18) 0%,transparent 70%);
+  animation:pulse 6s ease-in-out infinite;
+}
+.hero-deco2{
+  position:absolute;bottom:40px;left:5%;
+  width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(184,147,90,.1) 0%,transparent 70%);
+  animation:pulse 8s ease-in-out infinite reverse;
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.hero-text{padding:0 6% 0 9%;z-index:2;animation:fadeUp .9s ease both}
+.hero-eyebrow{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:1rem}
+.hero-title{font-family:var(--font-h);font-size:clamp(2.8rem,5vw,5rem);font-weight:400;line-height:1.1;margin-bottom:1.4rem}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{color:var(--muted);font-size:1rem;max-width:360px;margin-bottom:2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-gold{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 2rem;background:var(--gold);color:#fff;
+  font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  border-radius:2px;transition:var(--tr);
+}
+.btn-gold:hover{background:var(--gold-lt);transform:translateY(-2px)}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 2rem;border:1.5px solid var(--black);
+  font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  border-radius:2px;transition:var(--tr);
+}
+.btn-outline:hover{background:var(--black);color:#fff}
+.hero-img{
+  height:100vh;display:grid;
+  grid-template-columns:55% 45%;
+  grid-template-rows:50% 50%;
+  gap:6px;padding:var(--nav) 3% 3% 0;
+}
+.hero-panel{border-radius:8px;overflow:hidden;position:relative}
+.hero-panel img{width:100%;height:100%;object-fit:cover}
+.hp1{grid-row:1/3;border-radius:0 0 0 50px}
+.hp2{border-radius:0 0 30px 0}
+.hp3{}
+.hero-panel-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.bg-a{background:linear-gradient(145deg,#d4c5b5,#9a7d65)}
+.bg-b{background:linear-gradient(145deg,#e8ddd3,#c4a898)}
+.bg-c{background:linear-gradient(145deg,#f0e8df,#d4beac)}
+
+/* ── MARQUEE ── */
+.marquee{background:var(--deep);color:#fff;overflow:hidden;padding:13px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:1.5rem;animation:marquee 25s linear infinite}
+.marquee-track span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.marquee-track .dot{color:var(--gold);letter-spacing:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── CATEGORIES OVERVIEW ── */
+.cats-section{padding:80px 5%;background:var(--white)}
+.sec-head{text-align:center;margin-bottom:3rem}
+.sec-label{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.6rem}
+.sec-title{font-family:var(--font-h);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;line-height:1.2}
+.sec-title em{font-style:italic;color:var(--gold)}
+.sec-sub{color:var(--muted);font-size:.92rem;margin-top:.6rem}
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1.2rem}
+.cat-card{
+  border-radius:var(--r);overflow:hidden;cursor:pointer;
+  transition:transform .3s,box-shadow .3s;position:relative;
+}
+.cat-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.12)}
+.cat-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;position:relative}
+.cat-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat-img .emoji{position:relative;z-index:2}
+.cat-label{
+  background:var(--deep);color:#fff;
+  font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:600;padding:.6rem 1rem;text-align:center;
+}
+/* Cat bg colors */
+.cb1{background:linear-gradient(145deg,#d4c5b5,#9a7d65)}
+.cb2{background:linear-gradient(145deg,#e8d4c8,#c4897a)}
+.cb3{background:linear-gradient(145deg,#c8d4d8,#7a9aa8)}
+.cb4{background:linear-gradient(145deg,#d8d4c8,#a8a080)}
+.cb5{background:linear-gradient(145deg,#d4d8c8,#88a078)}
+.cb6{background:linear-gradient(145deg,#d8c8d4,#a07888)}
+.cb7{background:linear-gradient(145deg,#c8d8d4,#709890)}
+.cb8{background:linear-gradient(145deg,#d8d4e0,#9888b8)}
+.cb9{background:linear-gradient(145deg,#e0d4c8,#b89878)}
+.cb10{background:linear-gradient(145deg,#c8d4e0,#7890b0)}
+
+/* ── PRODUCT SECTION COMMON ── */
+.prod-section{padding:80px 5%}
+.prod-section:nth-child(odd){background:var(--cream)}
+.prod-section:nth-child(even){background:var(--white)}
+.prod-section-inner{max-width:1400px;margin:0 auto}
+.prod-section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem;
+}
+.prod-section-title{font-family:var(--font-h);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:400}
+.prod-section-title em{font-style:italic;color:var(--gold)}
+.prod-section-cat{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.4rem}
+.view-all{
+  font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:2px;
+  transition:color .25s;
+}
+.view-all:hover{color:var(--black)}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem}
+
+/* ── PRODUCT CARD ── */
+.p-card{
+  background:var(--white);border-radius:var(--r);overflow:hidden;
+  transition:transform .3s,box-shadow .3s;border:1px solid var(--border);
+}
+.prod-section:nth-child(odd) .p-card{background:var(--white)}
+.p-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.1)}
+.p-card-img{
+  height:260px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.p-card-img img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform .5s ease;
+}
+.p-card:hover .p-card-img img{transform:scale(1.06)}
+.p-img-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;position:relative;
+}
+.p-card:hover .p-img-placeholder{transform:scale(1.05);transition:.5s}
+.p-badge{
+  position:absolute;top:12px;left:12px;
+  background:var(--gold);color:#fff;
+  font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:700;padding:3px 9px;border-radius:2px;z-index:2;
+}
+.p-badge.new{background:var(--deep)}
+.p-badge.sale{background:#c0392b}
+.p-wish{
+  position:absolute;top:10px;right:10px;
+  width:34px;height:34px;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(4px);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;color:var(--muted);transition:var(--tr);
+  opacity:0;z-index:2;
+}
+.p-card:hover .p-wish{opacity:1}
+.p-wish:hover{background:#fff;color:#e05555}
+.p-wish.loved{opacity:1;color:#e05555}
+.p-body{padding:1.1rem 1.3rem 1.4rem}
+.p-cat{font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.25rem}
+.p-name{font-family:var(--font-h);font-size:1.08rem;font-weight:400;margin-bottom:.4rem;line-height:1.3}
+.p-price{font-size:.95rem;font-weight:600;color:var(--black);margin-bottom:.9rem}
+.p-price .old{color:var(--muted);text-decoration:line-through;font-weight:400;font-size:.82rem;margin-left:.3rem}
+.btn-buy{
+  width:100%;padding:.65rem;
+  background:var(--deep);color:#fff;
+  font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  border-radius:4px;display:flex;align-items:center;justify-content:center;gap:.35rem;
+  transition:background .25s;
+}
+.btn-buy:hover{background:var(--gold)}
+.btn-buy i{font-size:.95rem}
+
+/* ── ABOUT SECTION ── */
+.about{padding:100px 5%;background:var(--deep);color:#fff}
+.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img-wrap{position:relative}
+.about-img-frame{
+  height:500px;border-radius:8px 60px 8px 60px;overflow:hidden;
+  background:linear-gradient(160deg,#3a2f28,#6a5040);
+  display:flex;align-items:center;justify-content:center;font-size:5rem;
+}
+.about-img-frame img{width:100%;height:100%;object-fit:cover}
+.about-tag{
+  position:absolute;bottom:20px;right:20px;
+  background:var(--gold);color:#fff;
+  font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;
+  padding:7px 16px;border-radius:100px;font-weight:600;
+}
+.about-stats{display:flex;gap:1rem;margin-top:1.5rem}
+.stat{flex:1;background:rgba(255,255,255,.06);border-radius:var(--r);padding:1.1rem;text-align:center;border:1px solid rgba(255,255,255,.08)}
+.stat-n{display:block;font-family:var(--font-h);font-size:1.8rem;font-weight:600;color:var(--gold-lt);line-height:1}
+.stat-l{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.3rem}
+.about-text .sec-label{color:var(--gold-lt)}
+.about-text .sec-title{color:#fff}
+.about-text .sec-title em{color:var(--gold-lt)}
+.about-desc{color:rgba(255,255,255,.65);font-size:.93rem;margin-bottom:1rem}
+.pillars{display:flex;gap:1.5rem;margin-top:2rem;flex-wrap:wrap}
+.pillar{
+  display:flex;align-items:center;gap:.6rem;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  padding:.7rem 1.2rem;border-radius:100px;font-size:.8rem;color:rgba(255,255,255,.8);
+}
+.pillar i{color:var(--gold-lt);font-size:1.1rem}
+
+/* ── FOOTER ── */
+.footer{background:var(--black);color:rgba(255,255,255,.6)}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;
+  gap:3rem;padding:70px 5% 50px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.footer-logo{font-family:var(--font-h);font-size:1.8rem;font-weight:600;color:#fff}
+.footer-logo span{color:var(--gold);font-style:italic}
+.footer-desc{margin-top:.8rem;font-size:.86rem;line-height:1.8;max-width:240px}
+.footer-col h4{
+  font-family:var(--font-b);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:600;color:#fff;margin-bottom:1.2rem;
+}
+.footer-col ul li{margin-bottom:.65rem}
+.footer-col ul li a{font-size:.86rem;transition:color .25s}
+.footer-col ul li a:hover{color:var(--gold-lt)}
+.contact-item{display:flex;align-items:center;gap:.5rem;font-size:.86rem;margin-bottom:.6rem;transition:color .25s}
+.contact-item:hover{color:var(--gold-lt)}
+.social-row{display:flex;gap:.7rem;margin-top:1.2rem}
+.soc{
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:rgba(255,255,255,.65);
+  transition:var(--tr);
+}
+.soc:hover{transform:translateY(-3px)}
+.soc.ig:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:transparent;color:#fff}
+.soc.fb:hover{background:#1877f2;border-color:transparent;color:#fff}
+.soc.wa:hover{background:var(--green);border-color:transparent;color:#fff}
+.soc.yt:hover{background:#ff0000;border-color:transparent;color:#fff}
+.footer-bottom{text-align:center;padding:1.4rem 5%;font-size:.78rem}
+.footer-bottom strong{color:#fff}
+
+/* ── FLOATING WA ── */
+.wa-float{
+  position:fixed;bottom:30px;right:30px;
+  width:58px;height:58px;border-radius:50%;
+  background:var(--green);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;z-index:999;
+  box-shadow:0 6px 24px rgba(37,211,102,.4);
+  transition:transform .3s,box-shadow .3s;
+}
+.wa-float::before{
+  content:'';position:absolute;
+  width:58px;height:58px;border-radius:50%;
+  background:rgba(37,211,102,.3);
+  animation:wap 2.5s ease-out infinite;
+}
+@keyframes wap{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+.wa-float:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 10px 30px rgba(37,211,102,.5)}
+.wa-tip{
+  position:absolute;right:calc(100% + 12px);
+  background:var(--black);color:#fff;
+  font-size:.75rem;font-weight:500;white-space:nowrap;
+  padding:6px 12px;border-radius:6px;
+  opacity:0;transform:translateX(6px);transition:.25s;pointer-events:none;
+}
+.wa-tip::after{
+  content:'';position:absolute;top:50%;right:-6px;
+  transform:translateY(-50%);
+  border:6px solid transparent;border-left-color:var(--black);border-right:none;
+}
+.wa-float:hover .wa-tip{opacity:1;transform:translateX(0)}
+
+/* ── BACK TO TOP ── */
+.back-top{
+  position:fixed;bottom:100px;right:32px;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--white);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--black);z-index:998;
+  box-shadow:0 4px 16px rgba(0,0,0,.08);
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:var(--tr);
+}
+.back-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.back-top:hover{background:var(--black);color:#fff}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:36px;left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--deep);color:#fff;
+  padding:11px 22px;border-radius:100px;
+  font-size:.82rem;font-weight:500;
+  display:flex;align-items:center;gap:.4rem;
+  opacity:0;pointer-events:none;transition:.35s;z-index:2000;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast i{color:#5cdb80}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-img{display:none}
+  .hero-text{padding:calc(var(--nav) + 60px) 8% 80px;text-align:center}
+  .hero-sub{margin:0 auto 1.5rem}
+  .hero-btns{justify-content:center}
+  .about-inner{grid-template-columns:1fr;gap:3rem}
+  .about-img-frame{height:320px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
+}
+@media(max-width:768px){
+  :root{--nav:62px}
+  .hamburger{display:flex}
+  .nav-links{
+    position:fixed;top:var(--nav);left:0;right:0;
+    background:rgba(250,246,240,.97);backdrop-filter:blur(14px);
+    flex-direction:column;padding:2rem 8%;gap:1.5rem;
+    transform:translateY(-100%);opacity:0;pointer-events:none;
+    transition:var(--tr);border-bottom:1px solid var(--border);
+  }
+  .nav-links.open{transform:translateY(0);opacity:1;pointer-events:auto}
+  .nav-wa{display:none}
+  .prod-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+  .p-card-img{height:200px}
+  .footer-top{grid-template-columns:1fr;gap:1.8rem;padding:50px 6% 40px}
+  .about-stats{flex-direction:column}
+  .cats-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+  .prod-section-head{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+  .prod-grid{grid-template-columns:1fr 1fr;gap:.8rem}
+  .p-card-img{height:170px}
+  .p-name{font-size:.95rem}
+  .btn-buy{font-size:.68rem;padding:.55rem .3rem}
+  .cats-grid{grid-template-columns:repeat(3,1fr);gap:.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar" id="navbar">
+  <a href="#home" class="logo">Elegance <span>Wear</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="nav-link">Home</a></li>
+    <li><a href="#categories" class="nav-link">Collections</a></li>
+    <li><a href="#about" class="nav-link">About</a></li>
+    <li><a href="#contact" class="nav-link">Contact</a></li>
+    <li>
+      <a href="https://wa.me/923001234567" target="_blank" class="nav-wa">
+        <i class="ri-whatsapp-line"></i> Order on WhatsApp
+      </a>
+    </li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hero-deco"></div>
+  <div class="hero-deco2"></div>
+  <div class="hero-text">
+    <p class="hero-eyebrow">✦ New Collection 2025</p>
+    <h1 class="hero-title">Fashion for <em>Every</em><br/>Season &amp; Soul</h1>
+    <p class="hero-sub">Premium clothing for Ladies, Gents &amp; Kids — Abayas, Fabrics, Kurtis, Jackets, Shawls &amp; More</p>
+    <div class="hero-btns">
+      <a href="#categories" class="btn-gold"><span>Shop Now</span><i class="ri-arrow-right-line"></i></a>
+      <a href="https://wa.me/923001234567" target="_blank" class="btn-outline"><i class="ri-whatsapp-line"></i><span>WhatsApp Us</span></a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="hero-panel hp1">
+      <img src="https://i.pinimg.com/originals/15/64/cc/1564cce1debdf1aa209e88c38e0964cf.jpg" alt="Abaya Collection"/>
+      <!-- Replace with: <img src="YOUR_IMAGE.jpg" alt="Abaya Collection"/> -->
+    </div>
+    <div class="hero-panel hp2">
+      <img src="https://www.affordable.pk/uploads/products/thumbs/large_16866609431_Azara_Stunning_2pc_White_Suit_For_Women_By_Modest2_11zon.jpg" alt="Ladies Collection"/>
+      <!-- Replace with: <img src="YOUR_IMAGE.jpg" alt="Ladies Collection"/> -->
+    </div>
+    <div class="hero-panel hp3">
+      <img src="https://myblacktree.com/cdn/shop/files/1024x1024-Flight-Black-012022-3_f6e5c70f-ace5-46b8-840e-b5ad9f058321.jpg?v=1731780086&width=1946" alt="Jackets Collection"/>
+      <!-- Replace with: <img src="YOUR_IMAGE.jpg" alt="Jackets Collection"/> -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee">
+  <div class="marquee-track" id="mtrack">
+    <span>Abayas</span><span class="dot">✦</span>
+    <span>Ladies 2-Piece</span><span class="dot">✦</span>
+    <span>Abaya Dupatta</span><span class="dot">✦</span>
+    <span>Gents Fabrics</span><span class="dot">✦</span>
+    <span>Kurtis</span><span class="dot">✦</span>
+    <span>Shawls</span><span class="dot">✦</span>
+    <span>Trousers</span><span class="dot">✦</span>
+    <span>Sweaters</span><span class="dot">✦</span>
+    <span>Jackets</span><span class="dot">✦</span>
+    <span>Blankets</span><span class="dot">✦</span>
+    <span>Kids Wear</span><span class="dot">✦</span>
+    <span>Abayas</span><span class="dot">✦</span>
+    <span>Ladies 2-Piece</span><span class="dot">✦</span>
+    <span>Abaya Dupatta</span><span class="dot">✦</span>
+    <span>Gents Fabrics</span><span class="dot">✦</span>
+    <span>Kurtis</span><span class="dot">✦</span>
+    <span>Shawls</span><span class="dot">✦</span>
+    <span>Trousers</span><span class="dot">✦</span>
+    <span>Sweaters</span><span class="dot">✦</span>
+    <span>Jackets</span><span class="dot">✦</span>
+    <span>Blankets</span><span class="dot">✦</span>
+    <span>Kids Wear</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ═══ CATEGORIES GRID ═══ -->
+<section class="cats-section" id="categories">
+  <div class="sec-head fade-up">
+    <p class="sec-label">Browse by Category</p>
+    <h2 class="sec-title">Our <em>Collections</em></h2>
+    <p class="sec-sub">Click any category to explore the full range</p>
+  </div>
+  <div class="cats-grid fade-up">
+    <a href="#abaya" class="cat-card">
+      <div class="cat-img cb1"><span class="emoji">🧕</span></div>
+      <div class="cat-label">Abayas</div>
+    </a>
+    <a href="#abaya-dupatta" class="cat-card">
+      <div class="cat-img cb2"><span class="emoji">🧣</span></div>
+      <div class="cat-label">Abaya Dupatta</div>
+    </a>
+    <a href="#ladies2pc" class="cat-card">
+      <div class="cat-img cb3"><span class="emoji">👗</span></div>
+      <div class="cat-label">Ladies 2-Piece</div>
+    </a>
+    <a href="#kurtis" class="cat-card">
+      <div class="cat-img cb4"><span class="emoji">👘</span></div>
+      <div class="cat-label">Kurtis</div>
+    </a>
+    <a href="#shawls" class="cat-card">
+      <div class="cat-img cb5"><span class="emoji">🧶</span></div>
+      <div class="cat-label">Shawls</div>
+    </a>
+    <a href="#trousers" class="cat-card">
+      <div class="cat-img cb6"><span class="emoji">👖</span></div>
+      <div class="cat-label">Trousers</div>
+    </a>
+    <a href="#gents-fabric" class="cat-card">
+      <div class="cat-img cb7"><span class="emoji">🧵</span></div>
+      <div class="cat-label">Gents Fabrics</div>
+    </a>
+    <a href="#sweaters" class="cat-card">
+      <div class="cat-img cb8"><span class="emoji">🧤</span></div>
+      <div class="cat-label">Sweaters</div>
+    </a>
+    <a href="#jackets" class="cat-card">
+      <div class="cat-img cb9"><span class="emoji">🧥</span></div>
+      <div class="cat-label">Jackets</div>
+    </a>
+    <a href="#blankets" class="cat-card">
+      <div class="cat-img cb10"><span class="emoji">🛏️</span></div>
+      <div class="cat-label">Blankets</div>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     ABAYAS
+═══════════════════════════════ -->
+<section class="prod-section" id="abaya">
+  <div class="prod-section-inner">
+    <div class="prod-section-head fade-up">
+      <div>
+        <p class="prod-section-cat">Ladies Collection</p>
+        <h2 class="prod-section-title">Premium <em>Abayas</em></h2>
+      </div>
+      <a href="#abaya" class="view-all">View All <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="prod-grid">
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d0c8c0,#8c8278)">
+          <img src="https://www.faisalabadfabricstore.com/wp-content/uploads/2025/10/Black-Embroidered-Wholeasale-Abaya-1-300x400.jpg" alt=" Classic Bow Abaya" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <!-- <img src="abaya1.jpg" alt=" Classic Bow Abaya"/> -->
+          <span class="p-badge new">New</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Abaya</p>
+          <h3 class="p-name"> Classic Bow Abaya</h3>
+          <p class="p-price">Rs. 4,200</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e8e2d8,#bfb4a5)">
+          <img src="https://hulm.pk/wp-content/uploads/2025/05/WhatsApp-Image-2025-05-03-at-16.35.18_82947002-450x450.jpg" alt="Rhinestone Blue Abaya" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <!-- <img src="abaya2.jpg" alt="Rhinestone Blue Abaya"/> -->
+          <span class="p-badge" style="background:#b8935a">Bestseller</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Abaya</p>
+          <h3 class="p-name">Rhinestone Blue Abaya</h3>
+          <p class="p-price">Rs. 5,800</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d8d0c8,#9a8878)">
+          <img src="https://anahco.com/cdn/shop/files/86E1AE00-E2DE-4A3B-A5A4-91EB99299487.jpg?v=1761981603" alt="Royal Marble Print Abaya" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <!-- <img src="abaya3.jpg" alt="Royal Marble Print Abaya"/> -->
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Abaya</p>
+          <h3 class="p-name">Royal Marbel Print Abaya</h3>
+          <p class="p-price">Rs. 4,800</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e0dcd5,#b0a89f)">
+          <img src="https://i0.wp.com/alsanaya.com/wp-content/uploads/2023/11/1-6.jpg?resize=430%2C430&ssl=1" alt="Tie Dye Abaya" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <!-- <img src="abaya4.jpg" alt="Tie Dye Abaya"/> -->
+          <span class="p-badge sale">Sale</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Abaya</p>
+          <h3 class="p-name">Tie Dye Abaya</h3>
+          <p class="p-price">Rs. 3,500 <span class="old">Rs. 4,500</span></p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#c8c0d0,#7870a0)">
+          <img src="https://www.onlymodest.com/cdn/shop/files/ZHP_9897crp.jpg?v=1698936937" alt="Black Stone Abaya" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <!-- <img src="abaya5.jpg" alt="Black Stone Abaya"/> -->
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Abaya</p>
+          <h3 class="p-name">Black Stone Abaya</h3>
+          <p class="p-price">Rs. 5,200</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#c0c8d0,#607888)">
+          <img src="https://hijabulhareem.com/cdn/shop/collections/Abaya.jpg?v=1777715323&width=1080" alt="Designer Abaya" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <!-- <img src="abaya6.jpg" alt="Designer Abaya"/> -->
+          <span class="p-badge new">New</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Abaya</p>
+          <h3 class="p-name">Designer Abaya</h3>
+          <p class="p-price">Rs. 3,999</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d8c8b8,#907060)">
+          <img src="https://wearblackcamels.com/cdn/shop/files/TAHANI-DAILY-WEAR-ABAYA18-2_grande.jpg?v=1762863277" alt="Daily Wear Abaya" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <!-- <img src="abaya7.jpg" alt="Daily Wear Abaya"/> -->
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Abaya</p>
+          <h3 class="p-name">Daily Wear Abaya</h3>
+          <p class="p-price">Rs. 4,600</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     ABAYA DUPATTA
+═══════════════════════════════ -->
+<section class="prod-section" id="abaya-dupatta">
+  <div class="prod-section-inner">
+    <div class="prod-section-head fade-up">
+      <div>
+        <p class="prod-section-cat">Ladies Collection</p>
+        <h2 class="prod-section-title">Abaya <em>Dupatta</em></h2>
+      </div>
+      <a href="#abaya-dupatta" class="view-all">View All <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="prod-grid">
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f0e8e0,#d4b8a8)">
+          <img src="https://thehijabcompany.pk/cdn/shop/files/10_1b541583-3c22-49a4-98c0-5679f6a25ac1_1200x.jpg?v=1778084622" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <!-- <img src="abaya_dupatta1.jpg" alt="Navyblue Abaya with Dupatta"/> -->
+          <span class="p-badge new">New</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Abaya Dupatta</p>
+          <h3 class="p-name">Plain Navyblue stoller</h3>
+          <p class="p-price">Rs. 6,500</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e0e8f0,#90a8c0)">
+          <img src="https://scarf.pk/wp-content/uploads/2024/03/Turkish-Cotton-Scarf-Mustard.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <!-- <img src="abaya_dupatta2.jpg" alt="Golden Glow Dupatta Set"/> -->
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Abaya Dupatta</p>
+          <h3 class="p-name">Golden Glow Stoller</h3>
+          <p class="p-price">Rs. 5,800</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f0e0e8,#d090a0)">
+          <img src="https://aljannat.pk/wp-content/uploads/2024/05/Mustard-scaled-1.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <!-- <img src="abaya_dupatta3.jpg" alt="mustard Dupatta Set"/> -->
+          <span class="p-badge" style="background:#b8935a">Hot</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Abaya Dupatta</p>
+          <h3 class="p-name">mustard Cotton Stoller</h3>
+          <p class="p-price">Rs. 7,200</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e0f0e0,#78a878)">
+          <img src="https://ae-pic-a1.aliexpress-media.com/kf/H3a46898a9751498c803beedc3134e1d92.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <!-- <img src="abaya_dupatta4.jpg" alt="Vibrat Aura Set"/> -->
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Abaya Dupatta</p>
+          <h3 class="p-name">Vibrant Aura Stoller</h3>
+          <p class="p-price">Rs. 5,500</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f8f0d8,#d4b870)">
+          <img src="https://nishatlinen.com/cdn/shop/files/000443402114-_3.jpg?v=1769415175&width=2400" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <!-- <img src="abaya_dupatta5.jpg" alt="Dusty Rose Set"/> -->
+          <span class="p-badge" style="background:#c0392b">Sale</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Abaya Dupatta</p>
+          <h3 class="p-name">Dusty Rose Stoller</h3>
+          <p class="p-price">Rs. 5,000 <span class="old">Rs. 6,500</span></p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e8d8e8,#a878a8)">
+          <img src="https://nishatlinen.com/cdn/shop/files/000443422103-_8.jpg?v=1769423838&width=2400" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <!-- <img src="abaya_dupatta6.jpg" alt="Classic Black Set"/> -->
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Abaya Dupatta</p>
+          <h3 class="p-name">Classic Black Stoller</h3>
+          <p class="p-price">Rs. 6,800</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     LADIES 2-PIECE
+═══════════════════════════════ -->
+<section class="prod-section" id="ladies2pc">
+  <div class="prod-section-inner">
+    <div class="prod-section-head fade-up">
+      <div>
+        <p class="prod-section-cat">Ladies Collection</p>
+        <h2 class="prod-section-title">Ladies <em>2-Piece</em></h2>
+      </div>
+      <a href="#ladies2pc" class="view-all">View All <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="prod-grid">
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f3e6e0,#e2b5a5)">
+          <img src="https://www.mybegum.com/cdn/shop/files/1Z8A0945.jpg?v=1709195120&width=533" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge new">New</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Ladies 2-Piece</p>
+          <h3 class="p-name">Rosewood Lawn Set</h3>
+          <p class="p-price">Rs. 3,200</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e0f0e0,#90c890)">
+          <img src="https://www.pakstyle.pk/cdn/shop/files/p15317-2-piece-linen-dress-new.jpg?v=1759480553" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Ladies 2-Piece</p>
+          <h3 class="p-name">Fresh Mint Suit</h3>
+          <p class="p-price">Rs. 2,800</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f0e8d0,#d8c070)">
+          <img src="https://static-01.daraz.pk/p/ed69f7e431b980b9d07188ab90082547.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge" style="background:#b8935a">Bestseller</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Ladies 2-Piece</p>
+          <h3 class="p-name">Golden Lawn 2-Piece</h3>
+          <p class="p-price">Rs. 3,600</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e8e0f0,#a890c8)">
+          <img src="https://www.makfashion.com/cdn/shop/files/3N8A4659-ok_a3e94c96-4581-4a10-896d-b56ef2afcf05.webp?v=1699891912&width=533" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Ladies 2-Piece</p>
+          <h3 class="p-name">Lilac Summer Suit</h3>
+          <p class="p-price">Rs. 2,999</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f0d8d8,#d89090)">
+          <img src="https://bechlo.pk/cdn/shop/products/ZfQWyTsYOS_b7420341-b8d1-4ed5-a6cc-58e23ca87af1.jpg?v=1690140005&width=1500" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge sale">Sale</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Ladies 2-Piece</p>
+          <h3 class="p-name">Coral Bloom Set</h3>
+          <p class="p-price">Rs. 2,400 <span class="old">Rs. 3,200</span></p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d8e8f0,#78a8c8)">
+          <img src="https://static-01.daraz.pk/p/d401d3f787090d3b430afc12909409ee.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Ladies 2-Piece</p>
+          <h3 class="p-name">Ocean Blue 2-Piece</h3>
+          <p class="p-price">Rs. 3,100</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e0e8d8,#98b880)">
+          <img src="https://pk.khaadi.com/dw/image/v2/BJTG_PRD/on/demandware.static/-/Sites-khaadi-master-catalog/default/dwba701d21/images/hi-res/a11-26-108fe2_multi_1.jpg?sw=400&sh=600" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge new">New</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Ladies 2-Piece</p>
+          <h3 class="p-name">Sage Green Suit</h3>
+          <p class="p-price">Rs. 3,400</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     KURTIS
+═══════════════════════════════ -->
+<section class="prod-section" id="kurtis">
+  <div class="prod-section-inner">
+    <div class="prod-section-head fade-up">
+      <div>
+        <p class="prod-section-cat">Ladies Collection</p>
+        <h2 class="prod-section-title">Designer <em>Kurtis</em></h2>
+      </div>
+      <a href="#kurtis" class="view-all">View All <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="prod-grid">
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#fce4e4,#f0bfbf)">
+          <img src="https://cdn.shopify.com/s/files/1/1592/0041/products/0PRESG23V318_1.jpg?v=1679398948&width=600" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge new">New</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Kurti</p>
+          <h3 class="p-name">Rose Printed Kurti</h3>
+          <p class="p-price">Rs. 1,599</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e0f0e8,#88c8a8)">
+          <img src="https://mehrbaan.pk/wp-content/uploads/2025/11/Mehrbaan-brown-kurti-side-view.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Kurti</p>
+          <h3 class="p-name">Emerald Cotton Kurti</h3>
+          <p class="p-price">Rs. 1,299</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f8f0d8,#e0c878)">
+          <img src="https://i.pinimg.com/736x/21/1d/93/211d9347c7ee0fbab830c51f34314e58.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge" style="background:#b8935a">Hot</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Kurti</p>
+          <h3 class="p-name">Mustard Embroidered Kurti</h3>
+          <p class="p-price">Rs. 1,899</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e0d8f0,#9880c8)">
+          <img src="https://diners.com.pk/cdn/shop/files/WKL1727-YELLOW-02_400x.webp?v=1739258201" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Kurti</p>
+          <h3 class="p-name">Violet Silk Kurti</h3>
+          <p class="p-price">Rs. 2,100</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f0ece0,#c8b888)">
+          <img src="https://shirtsco.pk/wp-content/uploads/2022/10/cotton02-1.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge sale">Sale</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Kurti</p>
+          <h3 class="p-name">Cream Lawn Kurti</h3>
+          <p class="p-price">Rs. 999 <span class="old">Rs. 1,500</span></p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d8e8f0,#7098b8)">
+          <img src="https://generation.com.pk/cdn/shop/files/S26W8229_RaniPink_1_600x.jpg?v=1778847839" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Kurti</p>
+          <h3 class="p-name">Sky Blue Casual Kurti</h3>
+          <p class="p-price">Rs. 1,400</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SHAWLS
+═══════════════════════════════ -->
+<section class="prod-section" id="shawls">
+  <div class="prod-section-inner">
+    <div class="prod-section-head fade-up">
+      <div>
+        <p class="prod-section-cat">Ladies & Gents</p>
+        <h2 class="prod-section-title">Luxury <em>Shawls</em></h2>
+      </div>
+      <a href="#shawls" class="view-all">View All <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="prod-grid">
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e8e4da,#c8bfb0)">
+          <img src="https://haseebsarwarclothing.com/cdn/shop/products/EPS10.jpg?v=1611503573&width=1445" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Shawl – Ladies</p>
+          <h3 class="p-name">Multani Embroidred Shawl</h3>
+          <p class="p-price">Rs. 2,800</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f0e8d8,#d4c4a0)">
+          <img src="https://chadar786.com/cdn/shop/files/rn-image_picker_lib_temp_78a54d12-61e7-42b9-80b4-6e56aaee8b75.jpg?v=1758917891" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge" style="background:#b8935a">Limited</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Shawl – Ladies</p>
+          <h3 class="p-name">Swati Shawl</h3>
+          <p class="p-price">Rs. 3,200</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e0d8f0,#9888c8)">
+          <img src="https://shoprex.com/images/srproducts/large/new-velvet-shawl-2020-for-women-traditional-clothing_43041.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Shawl – Ladies</p>
+          <h3 class="p-name">Fancy Velvet Shawl</h3>
+          <p class="p-price">Rs. 2,500</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d8e8e0,#88b8a8)">
+          <img src="https://chadar786.com/cdn/shop/files/rn-image_picker_lib_temp_36d5a07f-e684-43d1-822b-8265f4e52448.jpg?v=1766423270&width=1100" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Shawl – Gents</p>
+          <h3 class="p-name">Gents Woollen Shawl</h3>
+          <p class="p-price">Rs. 2,200</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d0d8e8,#7888a8)">
+          <img src="https://nishatlinenpk.com/cdn/shop/files/winter_wool_pashmina_blended_shawl_gul_ahmed_Pakistan_gws02-1_1080x.webp?v=1733425834" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge new">New</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Shawl – Gents</p>
+          <h3 class="p-name"> Check Shawl</h3>
+          <p class="p-price">Rs. 2,600</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f0e8e0,#d8b898)">
+          <img src="https://mtjonline.com/cdn/shop/files/MST-022BLACK.jpg?v=1757320087" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Gents-Shawl</p>
+          <h3 class="p-name">Black Shawl</h3>
+          <p class="p-price">Rs. 1,999</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     TROUSERS
+═══════════════════════════════ -->
+<section class="prod-section" id="trousers">
+  <div class="prod-section-inner">
+    <div class="prod-section-head fade-up">
+      <div>
+        <p class="prod-section-cat">Ladies & Gents</p>
+        <h2 class="prod-section-title">Premium <em>Trousers</em></h2>
+      </div>
+      <a href="#trousers" class="view-all">View All <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="prod-grid">
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e0dcd8,#a0988f)">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfHmHluSbmJs_iVW6erKTZoxnCiHHPquDawA&s" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge new">New</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Trouser – Ladies</p>
+          <h3 class="p-name">Shocking Pink Cotton Trouser</h3>
+          <p class="p-price">Rs. 1,299</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d8e0e8,#8090a8)">
+          <img src="https://img.drz.lazcdn.com/static/pk/p/a02e44299fda70c90e064707c9f56778.jpg_720x720q80.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Trouser – Ladies</p>
+          <h3 class="p-name">White Trouser</h3>
+          <p class="p-price">Rs. 1,100</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e8d8d0,#b89080)">
+          <img src="https://cdn.shopify.com/s/files/1/0126/3239/1744/files/DSC_1745.jpg?v=1686916285&width=1500&height=2300&crop=center" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge sale">Sale</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Trouser – Ladies</p>
+          <h3 class="p-name">Black Trouser</h3>
+          <p class="p-price">Rs. 899 <span class="old">Rs. 1,300</span></p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#c8d0d8,#687888)">
+          <img src="https://zardi.pk/cdn/shop/files/embroided-palazzo-white-ladies-zt346.jpg?v=1760446585&width=533" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge new">New</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Trouser – Ledies</p>
+          <h3 class="p-name">Ledies Formal Trouser</h3>
+          <p class="p-price">Rs. 2,200</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d0c8c0,#887870)">
+          <img src="https://zardi.pk/cdn/shop/files/ladies-yellow-trouser-zt116.jpg?v=1762610096&width=1445" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Trouser – Ledies</p>
+          <h3 class="p-name">Plain Yellow Trouser</h3>
+          <p class="p-price">Rs. 1,800</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#dce0d8,#909888)">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVKnCKh9Dd7SKrG9wK7u6gcya8x-TPlkzJ1g&s" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Trouser – Ledies</p>
+          <h3 class="p-name">Cotton Casual Trouser</h3>
+          <p class="p-price">Rs. 1,600</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     GENTS FABRICS
+═══════════════════════════════ -->
+<section class="prod-section" id="gents-fabric">
+  <div class="prod-section-inner">
+    <div class="prod-section-head fade-up">
+      <div>
+        <p class="prod-section-cat">Gents Collection</p>
+        <h2 class="prod-section-title">Premium Gents <em>Fabrics</em></h2>
+      </div>
+      <a href="#gents-fabric" class="view-all">View All <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="prod-grid">
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#c8d0d8,#607080)">
+          <img src="https://pk.sapphireonline.pk/dw/image/v2/BKSB_PRD/on/demandware.static/-/Sites-sapphire-master-catalog/default/dw0c4dd2db/images/April26/24thApril26/MUS2P26BL320_1.jpg?sw=1000&sh=1200" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge new">New</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Gents Fabric</p>
+          <h3 class="p-name">Wash and Wear Fabric</h3>
+          <p class="p-price">Rs. 3,500 / meter</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d8d0c0,#988870)">
+          <img src="https://img.drz.lazcdn.com/static/pk/p/135bec4767c06d96885c2c0c0c4b2bd5.jpg_720x720q80.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge" style="background:#b8935a">Premium</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Gents Fabric</p>
+          <h3 class="p-name">Khaddar Fabric</h3>
+          <p class="p-price">Rs. 2,800 / meter</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d0c8d8,#887898)">
+          <img src="https://dakaan.pk/product_images/unstitched-cotton-suit-for-mens-affddd3817c7e6f1.webp" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Gents Fabric</p>
+          <h3 class="p-name">Creamy Cotton Fabric</h3>
+          <p class="p-price">Rs. 4,200 / meter</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d8e0d0,#889870)">
+          <img src="https://i.ebayimg.com/00/s/MTYwMFgxMDY2/z/DeIAAOSwsA9fGCJo/$_57.JPG?set_id=8800005007" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Gents Fabric</p>
+          <h3 class="p-name">Black Linen Fabric</h3>
+          <p class="p-price">Rs. 2,200 / meter</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d8d8d0,#909088)">
+          <img src="https://lawrencepur.com/cdn/shop/files/DSC00637.jpg?v=1756867422" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge sale">Sale</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Gents Fabric</p>
+          <h3 class="p-name">Grey Check Suiting</h3>
+          <p class="p-price">Rs. 2,500 <span class="old">Rs. 3,500</span></p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#c0c8d0,#5868a0)">
+          <img src="https://www.dynastyfabrics.com/cdn/shop/products/ClassicCotton-AppleGreen.jpg?v=1756297297&width=1946" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Gents Fabric</p>
+          <h3 class="p-name">Wash & Wear Shalwar Kameez Fabric</h3>
+          <p class="p-price">Rs. 1,800 / meter</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SWEATERS
+═══════════════════════════════ -->
+<section class="prod-section" id="sweaters">
+  <div class="prod-section-inner">
+    <div class="prod-section-head fade-up">
+      <div>
+        <p class="prod-section-cat">Ladies · Gents · Kids</p>
+        <h2 class="prod-section-title">Cozy <em>Sweaters</em></h2>
+      </div>
+      <a href="#sweaters" class="view-all">View All <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="prod-grid">
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f0e0e8,#d09090)">
+          <img src="https://pk-live-21.slatic.net/kf/S07fca9bf330d4806bde3400ea6a7470fP.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge new">New</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Sweater – Ladies</p>
+          <h3 class="p-name">Fur Pullover Sweater</h3>
+          <p class="p-price">Rs. 2,500</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e0e8f0,#8098c0)">
+          <img src="https://pk-live-21.slatic.net/kf/Sbb4451389a0c43dead8c317f285211d5u.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Sweater – Ledies</p>
+          <h3 class="p-name">Maroon Sweater</h3>
+          <p class="p-price">Rs. 2,800</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e8e0d8,#b0a098)">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWTTmRL5MqPUTplKGcFKAh2JrYNnx-Nkts_w&s" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge" style="background:#b8935a">Hot</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Sweater – Ledies</p>
+          <h3 class="p-name">Camel V-Neck Sweater</h3>
+          <p class="p-price">Rs. 2,400</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f0ece0,#c8b888)">
+          <img src="https://www.purple.clothing/public/uploads/all/2-802798.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Sweater – Ladies</p>
+          <h3 class="p-name">Cream Cable Knit Sweater</h3>
+          <p class="p-price">Rs. 2,200</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d8f0d8,#78c878)">
+          <img src="https://i5.walmartimages.com/asr/c36bc326-a272-457d-ab58-5c1066c5d26b.af9ef1df25840277f770dfd7ffb9d075.jpeg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge new">New</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Sweater – Kids</p>
+          <h3 class="p-name">Kids Green Cartoon Sweater</h3>
+          <p class="p-price">Rs. 1,400</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f0d8d0,#d09080)">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjWXLgEppg1gp9X_ngdxIsYUvE8bQsYl90heNTpXIxYg&s" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Sweater – Kids</p>
+          <h3 class="p-name">Kids Peach Pom-Pom Sweater</h3>
+          <p class="p-price">Rs. 1,200</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d8d0e8,#9888c0)">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLR1U0jiv44BbdejmWCrezyCPzVxBquetszg&s" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge sale">Sale</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Sweater – Ladies</p>
+          <h3 class="p-name">Lilac Turtleneck Sweater</h3>
+          <p class="p-price">Rs. 1,800 <span class="old">Rs. 2,500</span></p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     JACKETS
+═══════════════════════════════ -->
+<section class="prod-section" id="jackets">
+  <div class="prod-section-inner">
+    <div class="prod-section-head fade-up">
+      <div>
+        <p class="prod-section-cat">Ladies · Gents · Kids</p>
+        <h2 class="prod-section-title">Stylish <em>Jackets</em></h2>
+      </div>
+      <a href="#jackets" class="view-all">View All <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="prod-grid">
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#c8bfb5,#8a7d70)">
+          <img src="https://m.media-amazon.com/images/I/51L8CHX71-L._SL500_.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge new">New</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Jacket – gents</p>
+          <h3 class="p-name">Leather-Look Jacket</h3>
+          <p class="p-price">Rs. 4,500</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f0e5dc,#d8cfc3)">
+          <img src="https://brandsoutlet.com.pk/wp-content/uploads/2024/12/v92GILUl_28c8c72aba004ac1816bfb48e2a99809.webp" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Jacket – gents</p>
+          <h3 class="p-name"> Puffer Jacket</h3>
+          <p class="p-price">Rs. 3,800</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#c0c8d0,#58687a)">
+          <img src="https://hangten.com.pk/cdn/shop/files/p-j-1.jpg?v=1733921649" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge" style="background:#b8935a">Hot</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Jacket – Gents</p>
+          <h3 class="p-name">Gents Jacket</h3>
+          <p class="p-price">Rs. 5,200</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#c8c0b8,#707068)">
+          <img src="https://i5.walmartimages.com/asr/553b83e5-751d-4728-80d8-d85e62caf2a6.7441a029f65d30e3c1dd94dfabce407a.jpeg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Jacket – Gents</p>
+          <h3 class="p-name"> Jacket – Gents</h3>
+          <p class="p-price">Rs. 4,800</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d0e0d0,#7090a0)">
+          <img src="https://i5.walmartimages.com/seo/2DXuixsh-Toddler-Jackets-Boys-5T-Children-Winter-Boy-Jacket-Coat-Hooded-Coat-Fashion-Kids-Warm-Clothes-Jacket-Boys-Coat-Jacket-Coats-Toddlers-Boys-Po_017bbee4-18bd-4d6d-9630-7ed498e77b01.23e678b437044e17b8458f340f68b837.jpeg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge new">New</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Jacket – Kids</p>
+          <h3 class="p-name">Kids Jacket</h3>
+          <p class="p-price">Rs. 2,200</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e0d0d8,#c07890)">
+          <img src="https://5.imimg.com/data5/SELLER/Default/2021/4/UK/DJ/IY/21288657/cn-jackets-21-500x500.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Jacket – Kids</p>
+          <h3 class="p-name">Kids Jacket</h3>
+          <p class="p-price">Rs. 3,400</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d8d0c8,#a09080)">
+          <img src="https://pickshop.pk/wp-content/uploads/2019/11/4.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge sale">Sale</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Jacket – Kids</p>
+          <h3 class="p-name"> Jacket – Kids</h3>
+          <p class="p-price">Rs. 3,500 <span class="old">Rs. 5,000</span></p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     BLANKETS
+═══════════════════════════════ -->
+<section class="prod-section" id="blankets">
+  <div class="prod-section-inner">
+    <div class="prod-section-head fade-up">
+      <div>
+        <p class="prod-section-cat">Home & Comfort</p>
+        <h2 class="prod-section-title">Premium <em>Blankets</em></h2>
+      </div>
+      <a href="#blankets" class="view-all">View All <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="prod-grid">
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e8e4d8,#c8c0a8)">
+          <img src="https://storesialkot.com/wp-content/uploads/2024/03/Hf8cb834f2c2d4098b132062b805a92397.jpg_960x960-e1710131744141.webp" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge" style="background:#b8935a">Bestseller</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Blanket</p>
+          <h3 class="p-name">Super Soft Ac Blanket</h3>
+          <p class="p-price">Rs. 3,500</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d8e0e8,#8898b0)">
+          <img src="https://www.plushmink.com/cdn/shop/files/mocha1.png?v=1777537317&width=1080" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Blanket</p>
+          <h3 class="p-name">Ac Blanket</h3>
+          <p class="p-price">Rs. 4,200</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f0e8d8,#d4b888)">
+          <img src="https://static-01.daraz.pk/p/80b333a04c9c38d6e335af38f3bf00b9.jpg" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge new">New</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Blanket</p>
+          <h3 class="p-name">Ac Blanket</h3>
+          <p class="p-price">Rs. 5,000</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#e8d8e8,#b888b8)">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1WZIJJR7gdVwHHKTu79Zzn-JvLrZY1o0uhw&s" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Blanket</p>
+          <h3 class="p-name">Ac Blanket</h3>
+          <p class="p-price">Rs. 3,800</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#d8e8d8,#80a880)">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZHaY8Ca-l8VtmAD36-hK1_qGOUTmopJIrkA&s "alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <span class="p-badge sale">Sale</span>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Blanket</p>
+          <h3 class="p-name">Ac Blanket</h3>
+          <p class="p-price">Rs. 2,800 <span class="old">Rs. 3,800</span></p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-card-img" style="background:linear-gradient(145deg,#f0e0d8,#d0988a)">
+          <img src="https://signatureblankets.in/cdn/shop/products/7_57835cec-8e97-4296-b35e-7825b1ab4188_1080x.png?v=1611055922" alt="product image" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+          <button class="p-wish"><i class="ri-heart-line"></i></button>
+        </div>
+        <div class="p-body">
+          <p class="p-cat">Blanket</p>
+          <h3 class="p-name">Soft Ac Blanket</h3>
+          <p class="p-price">Rs. 4,500</p>
+          <button class="btn-buy">Order Now <i class="ri-whatsapp-line"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap fade-up">
+      <div class="about-img-frame">
+        <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=800&q=80" alt="Our Shop"/>
+        <!-- <img src="about_shop.jpg" alt="Our Shop"/> -->
+      </div>
+      <div class="about-tag">Est. 2026 · Pakistan</div>
+      <div class="about-stats">
+        <div class="stat"><span class="stat-n">10K+</span><span class="stat-l">Happy Customers</span></div>
+        <div class="stat"><span class="stat-n">500+</span><span class="stat-l">Designs</span></div>
+        <div class="stat"><span class="stat-n">6+</span><span class="stat-l">Years</span></div>
+      </div>
+    </div>
+    <div class="about-text fade-up">
+      <p class="sec-label">Our Story</p>
+      <h2 class="sec-title" style="color:#fff">Fashion born from<br/><em>passion &amp; purpose</em></h2>
+      <p class="about-desc" style="margin-top:1rem">
+        At <strong>Elegance Wear</strong>, we believe every person deserves to dress beautifully — 
+        from the finest gents fabrics to elegant abayas, cozy blankets to trendy kurtis. 
+        We bring premium quality fashion at affordable prices for the whole family.
+      </p>
+      <p class="about-desc">
+        Our collection spans Ladies, Gents &amp; Kids — thoughtfully curated with quality-first fabrics, 
+        modern styles, and Pakistan's rich textile heritage. Easy ordering on WhatsApp, 
+        fast delivery across Pakistan.
+      </p>
+      <div class="pillars">
+        <div class="pillar"><i class="ri-star-line"></i><span>Premium Quality</span></div>
+        <div class="pillar"><i class="ri-truck-line"></i><span>Fast Delivery</span></div>
+        <div class="pillar"><i class="ri-heart-line"></i><span>Made with Love</span></div>
+        <div class="pillar"><i class="ri-shield-check-line"></i><span>100% Genuine</span></div>
+      </div>
+      <br/>
+      <a href="https://wa.me/923113576216" target="_blank" class="btn-gold">
+        <i class="ri-whatsapp-line"></i><span>Order via WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer" id="contact">
+  <div class="footer-top">
+    <div class="footer-col">
+      <div class="footer-logo">Elegance <span>Wear</span></div>
+      <p class="footer-desc">Premium fashion for Ladies, Gents &amp; Kids. Quality fabrics, elegant designs, delivered to your doorstep across Pakistan.</p>
+      <div class="social-row" style="margin-top:1.5rem">
+        <a href="https://instagram.com" target="_blank" class="soc ig" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+        <a href="https://facebook.com" target="_blank" class="soc fb" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
+        <a href="https://wa.me/923113576216" target="_blank" class="soc wa" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+        <a href="https://youtube.com" target="_blank" class="soc yt" aria-label="YouTube"><i class="ri-youtube-line"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#categories">Collections</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#abaya">Abayas</a></li>
+        <li><a href="#abaya-dupatta">Abaya Dupatta</a></li>
+        <li><a href="#ladies2pc">Ladies 2-Piece</a></li>
+        <li><a href="#kurtis">Kurtis</a></li>
+        <li><a href="#shawls">Shawls</a></li>
+        <li><a href="#trousers">Trousers</a></li>
+        <li><a href="#gents-fabric">Gents Fabrics</a></li>
+        <li><a href="#sweaters">Sweaters</a></li>
+        <li><a href="#jackets">Jackets</a></li>
+        <li><a href="#blankets">Blankets</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Get In Touch</h4>
+      <a href="https://wa.me/923113576216" target="_blank" class="contact-item">
+        <i class="ri-whatsapp-line"></i> +923113576216
+      </a>
+      <a href="mailto:elegancewear148@gmail.com" class="contact-item">
+        <i class="ri-mail-line"></i> elegancewear148@gmail.com
+      </a>
+      <a href="#" class="contact-item">
+        <i class="ri-map-pin-line"></i> Pakistan — Nationwide Delivery
+      </a>
+      <a href="https://wa.me/923113576216" target="_blank" class="btn-gold" style="margin-top:1.5rem;font-size:.78rem">
+        <i class="ri-whatsapp-line"></i><span>WhatsApp Order</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 <strong>Elegance Wear</strong>. All rights reserved. Made with ♥ in Pakistan.</p>
+  </div>
+</footer>
+
+<!-- ═══ FLOATING WHATSAPP ═══ -->
+<a href="https://wa.me/923113576216" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <i class="ri-whatsapp-line"></i>
+  <span class="wa-tip">Order on WhatsApp!</span>
+</a>
+
+<!-- ═══ BACK TO TOP ═══ -->
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast"><i class="ri-check-line"></i> Message sent!</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ── Navbar scroll ──
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ── Hamburger ──
+  const ham = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => {
+    ham.classList.remove('open'); navLinks.classList.remove('open');
+  }));
+  document.addEventListener('click', e => {
+    if (!nav.contains(e.target)) { ham.classList.remove('open'); navLinks.classList.remove('open'); }
+  });
+
+  // ── Wishlist toggle ──
+  document.querySelectorAll('.p-wish').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      btn.classList.toggle('loved');
+      const icon = btn.querySelector('i');
+      icon.className = btn.classList.contains('loved') ? 'ri-heart-fill' : 'ri-heart-line';
+    });
+  });
+
+  // ── Buy Now → WhatsApp ──
+  const toast = document.getElementById('toast');
+  document.querySelectorAll('.btn-buy').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.p-card');
+      const name = card.querySelector('.p-name')?.textContent || 'Item';
+      const price = card.querySelector('.p-price')?.textContent?.split('Rs')[0] || '';
+      const msg = `Hi! I want to order: *${name}* — Rs${price}\nPlease confirm availability.`;
+      window.open(`https://wa.me/923001234567?text=${encodeURIComponent(msg)}`, '_blank');
+      toast.innerHTML = `<i class="ri-check-line"></i> Opening WhatsApp...`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    });
+  });
+
+  // ── Back to Top ──
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 500));
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ── Marquee pause on hover ──
+  const mtrack = document.getElementById('mtrack');
+  if (mtrack) {
+    mtrack.addEventListener('mouseenter', () => mtrack.style.animationPlayState = 'paused');
+    mtrack.addEventListener('mouseleave', () => mtrack.style.animationPlayState = 'running');
+  }
+
+  // ── Scroll reveal ──
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // ── Smooth scroll for all # links ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const id = this.getAttribute('href');
+      if (id === '#') return;
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav'));
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - navH, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ── Active nav on scroll ──
+  const secs = document.querySelectorAll('section[id], footer[id]');
+  const links = document.querySelectorAll('.nav-link');
+  const secObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => {
+          l.style.color = '';
+          if (l.getAttribute('href') === `#${e.target.id}`) l.style.color = 'var(--gold)';
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  secs.forEach(s => secObs.observe(s));
+
+});
+</script>
+</body>
+</html>
